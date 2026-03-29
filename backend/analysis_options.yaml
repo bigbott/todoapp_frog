@@ -1,0 +1,9 @@
+include: package:dart_frog_lint/recommended.yaml
+analyzer:
+  errors:
+    public_member_api_docs: ignore
+    one_member_abstracts: ignore
+    cascade_invocations: ignore
+    always_put_required_named_parameters_first: ignore
+    sort_constructors_first: ignore
+    sort_unnamed_constructors_first: ignore
