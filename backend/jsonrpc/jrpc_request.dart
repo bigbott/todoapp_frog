@@ -16,9 +16,9 @@ class JrpcRequest extends Equatable {
   final dynamic id;
 
   factory JrpcRequest.fromJson(String str) =>
-      JrpcRequest.fromMap(json.decode(str) as Map<String, dynamic>);
+      JrpcRequest.fromMap(jsonDecode(str) as Map<String, dynamic>);
 
-  String toJson() => json.encode(toMap());
+  String toJson() => jsonEncode(toMap());
 
   factory JrpcRequest.fromMap(Map<String, dynamic> json) => JrpcRequest(
         jsonrpc: json['jsonrpc'] as String?,

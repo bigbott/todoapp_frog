@@ -1,2 +1,25 @@
 
 Analyse the backend folder and create the 
+todo app that uses the backend.
+
+App should consist from one page with following UI:
+
+1. New Todo button in appbar
+2. RadioGroup: All, Active, Done
+3. Actions: Done, Undone, Delete
+3. List of Todos
+
+New Todo button should open bottonsheet with 
+a texfield for title and Create button. 
+
+Each todo item should have a checkbox, 
+allowing todo to be selected. 
+Action should be applied to selected todos. 
+
+Don't change anything in backend folder. 
+Consider it completed and working. 
+
+Steps: 
+1. Implement TodoDatasource
+2. Use it in TodosController 
+3. Create TodosView

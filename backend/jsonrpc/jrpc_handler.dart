@@ -1,4 +1,3 @@
-import 'dart:convert';
 
 import 'package:dart_frog/dart_frog.dart';
 
@@ -28,23 +27,23 @@ final class JrpcHandler {
       final jrpcResponse = JrpcResponse(result: result, id: jrpcRequest.id);
 
       return Response(
-        body: jsonEncode(jrpcResponse),
+        body: jrpcResponse.toJson(),
         headers: {'Content-Type': 'application/json'},
       );
     } on JrpcException catch (e) {
       final jrpcResponse = JrpcResponse(
-          error: JrpcError(code: 400, message: e.message), id: jrpcRequest.id);
+          error: JrpcError(code: 400, message: e.message), id: jrpcRequest.id,);
       return Response(
         statusCode: 400,
-        body: jsonEncode(jrpcResponse),
+        body: jrpcResponse.toJson(),
         headers: {'Content-Type': 'application/json'},
       );
     } catch (e) {
       final jrpcResponse = JrpcResponse(
-          error: JrpcError(code: 500, message: e.toString()), id: jrpcRequest.id);
+          error: JrpcError(code: 500, message: e.toString()), id: jrpcRequest.id,);
       return Response(    
         statusCode: 500,
-        body: jsonEncode(jrpcResponse),
+        body: jrpcResponse.toJson(),
         headers: {'Content-Type': 'application/json'},
       );
     }

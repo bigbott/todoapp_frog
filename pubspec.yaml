@@ -7,9 +7,12 @@ environment:
   sdk: ^3.10.4
 
 dependencies:
+  dio: ^5.9.2
+  equatable: ^2.0.8
   flutter:
     sdk: flutter
   get: 5.0.0-release-candidate-9.3.2
+  http: ^1.6.0
 
 dev_dependencies:
   flutter_test:

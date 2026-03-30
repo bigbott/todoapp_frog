@@ -30,7 +30,7 @@ class InmemoryTodoDatasource implements TodoDataSourceInterface {
     for (final updatedTodo in todos) {
       final index = _todos.indexWhere((todo) => todo.id == updatedTodo.id);
       if (index != -1) {
-        _todos[index].copyWith(isDone: updatedTodo.isDone);
+        _todos[index] = _todos[index].copyWith(isDone: updatedTodo.isDone);
       }
     }
     return List.from(_todos);
