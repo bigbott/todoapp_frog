@@ -24,14 +24,15 @@ class Todo extends Equatable {
     );
   }
 
-  factory Todo.fromJson(String str) => Todo.fromMap(json.decode(str) as Map<String, dynamic>);
+  factory Todo.fromJson(String json) =>
+      Todo.fromMap(jsonDecode(json) as Map<String, dynamic>);
 
-  String toJson() => json.encode(toMap());
+  String toJson() => jsonEncode(toMap());
 
-  factory Todo.fromMap(Map<String, dynamic> json) => Todo(
-        id: json['id'] as String,
-        title: json['title'] as String,
-        isDone: json['isDone'] as bool,
+  factory Todo.fromMap(Map<String, dynamic> map) => Todo(
+        id: map['id'] as String,
+        title: map['title'] as String,
+        isDone: map['isDone'] as bool,
       );
 
   Map<String, dynamic> toMap() => {
