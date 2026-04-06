@@ -9,6 +9,8 @@ environment:
 dependencies:
   dart_frog: ^1.1.0
   equatable: ^2.0.5
+  sqlite3: 2.9.4 #^3.3.0
+  sqlite3_flutter_libs: ^0.6.0+eol
 
 dev_dependencies:
   dart_frog_lint: ^0.1.0

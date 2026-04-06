@@ -43,3 +43,6 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+/backend/todo.db
+/backend/todo.db-shm
+/backend/todo.db-wal

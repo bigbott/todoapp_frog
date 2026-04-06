@@ -1,6 +1,8 @@
 import 'dart:io';
 
 import 'package:backend/todos/inmemory_todo_datasource.dart';
+import 'package:backend/todos/sqlite_todo_datasource.dart';
+import 'package:backend/todos/sqlite_todo_datasource_with_isolate.dart';
 import 'package:backend/todos/todo.dart';
 import 'package:dart_frog/dart_frog.dart';
 
@@ -9,7 +11,9 @@ import 'jsonrpc/jrpc_method.dart';
 
 Future<void> init(InternetAddress ip, int port) async {
   final dispatcher = JrpcDispatcher();
-  final datasource = InmemoryTodoDatasource();
+  //final datasource = InmemoryTodoDatasource();
+  //final datasource = SqliteTodoDatasource();
+  final datasource = await SqliteDatasourceWithIsolate.create();
 
   dispatcher.register(
     JrpcMethod(
